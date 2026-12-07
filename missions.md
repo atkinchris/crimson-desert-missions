@@ -1,5 +1,7 @@
 # Missions
 
+Structured data is in [missions.yaml](missions.yaml), the configurable roster is in [scenario.yaml](scenario.yaml), and analysis instructions are in [README.md](README.md).
+
 ## Comrades (c)
 
 Missions each need comrades - either a set number or a range. If range, any comrades over the minimum add +20% returns per additional comrade. Having an expert in the group adds a bonus too - but only one expert counts (i.e. no bonus to adding two experts) -> tier 1: 10%, tier 2: 30%, tier 5: 60% - and they're culmulative (i.e. tier 2 gives 30+10=40%).

@@ -1,0 +1,134 @@
+schema_version: 1
+resources: [funds, provisions, timber, stone, weapons]
+rules:
+  extra_comrade_bonus_percent: 20
+  # Cumulative totals, not the incremental bonuses shown in the source.
+  expert_bonus_percent_by_tier: {1: 10, 2: 40, 5: 100}
+  bonus_combination: additive
+  experts_count_as_comrades: true
+  expert_speciality: reward_resource
+  max_bonus_experts_per_mission: 1
+  costs_change_with_bonuses: false
+  copies_per_mission: 1
+  location_variants_can_run_together: true
+missions:
+  - name: Tinkerton Dig Site
+    comrades: 8-10
+    costs: { provisions: 450 }
+    reward: { funds: 10000 }
+  - name: Hillside Manor
+    comrades: 2-4
+    costs: { provisions: 100 }
+    reward: { funds: 1800 }
+  - name: Oakenshield Manor
+    comrades: 2-4
+    costs: { provisions: 120 }
+    reward: { funds: 1900 }
+  - name: Redtree Forest (Rosebay)
+    comrades: 8-10
+    costs: { funds: 7200 }
+    reward: { provisions: 7200 }
+  - name: Furlington Farm (Tomato)
+    comrades: 5-7
+    costs: { funds: 3400 }
+    reward: { provisions: 3400 }
+  - name: Sweetbloom Plantation
+    comrades: 8-10
+    costs: { funds: 6600 }
+    reward: { provisions: 6600 }
+  - name: Glenbright Farm
+    comrades: 2-4
+    costs: { funds: 900 }
+    reward: { provisions: 900 }
+  - name: Furlington Farm (Advanced)
+    comrades: 5-7
+    costs: { funds: 2200 }
+    reward: { provisions: 3400 }
+  - name: Calphade Farmhouse (Parsley)
+    comrades: 5-7
+    costs: { funds: 3400 }
+    reward: { provisions: 3400 }
+  - name: Elderglen Plantation
+    comrades: 8-10
+    costs: { funds: 6700 }
+    reward: { provisions: 6700 }
+  - name: Capra Pasture
+    comrades: 2-4
+    costs: { funds: 1000 }
+    reward: { provisions: 1000 }
+  - name: Fullharvest Farm
+    comrades: 8-10
+    costs: { funds: 6900 }
+    reward: { provisions: 6900 }
+  - name: Calphade Farmhouse (Wheat)
+    comrades: 5-7
+    costs: { funds: 3200 }
+    reward: { provisions: 3200 }
+  - name: Redtree Forest (Begonia)
+    comrades: 8-10
+    costs: { funds: 7000 }
+    reward: { provisions: 7000 }
+  - name: Glenbright Farm (Simple)
+    comrades: 2-4
+    costs: { funds: 900 }
+    reward: { provisions: 1100 }
+  - name: Rodbel Fishing Dock
+    comrades: 2
+    costs: { funds: 600 }
+    reward: { provisions: 1400 }
+  - name: Nas River Fishing Dock
+    comrades: 2
+    costs: { funds: 600 }
+    reward: { provisions: 1300 }
+  - name: Bluemont Cask House
+    comrades: 2-4
+    costs: { funds: 1100 }
+    reward: { provisions: 1100 }
+  - name: Reventine Winery
+    comrades: 5-7
+    costs: { funds: 3500 }
+    reward: { provisions: 3500 }
+  - name: Bloomwood Ranch (Milking)
+    comrades: 2-4
+    costs: { funds: 1200 }
+    reward: { provisions: 1500 }
+  - name: Bloomwood Ranch (Simple)
+    comrades: 2-4
+    costs: { funds: 900 }
+    reward: { provisions: 1100 }
+  - name: Muckroot Ranch (Eggs)
+    comrades: 2-4
+    costs: { funds: 1300 }
+    reward: { provisions: 1300 }
+  - name: Arboria Craftshop (Spider Web)
+    comrades: 2-9
+    costs: { funds: 450 }
+    reward: { provisions: 300 }
+  - name: Pollengarth Apiary (Wild Rock Honey)
+    comrades: 5-7
+    costs: { funds: 3500 }
+    reward: { provisions: 3500 }
+  - name: Coalvale Workshop (Basic)
+    comrades: 2-4
+    costs: { provisions: 90, funds: 900 }
+    reward: { timber: 790 }
+  - name: Beighen (Advanced)
+    comrades: 5-7
+    costs: { provisions: 225, funds: 2300 }
+    reward: { timber: 2400 }
+  - name: Calphade Logging Camp (Large-scale)
+    comrades: 5-6
+    costs: { provisions: 200, funds: 2000 }
+    reward: { timber: 2100 }
+  - name: Karin Quarry (Simple)
+    comrades: 2-4
+    costs: { provisions: 80, funds: 850 }
+    reward: { stone: 780 }
+  - name: Burnhand Quarry (Advanced)
+    comrades: 5-7
+    costs: { provisions: 270, funds: 2500 }
+    reward: { stone: 3000 }
+  - name: Warspike Spearmaker
+    comrades: 2-4
+    costs: { stone: 140, provisions: 140, funds: 1400 }
+    reward: { weapons: 720 }
