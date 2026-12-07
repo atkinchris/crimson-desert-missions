@@ -101,6 +101,10 @@ The supplied cumulative expert bonuses are tier 1 at 10%, tier 2 at 40%, and tie
 
 The Rosebay examples are consistent with additive bonuses and a truncated display. For example, tier 2 with two extra comrades calculates to 12,960 provisions, whilst the game displays 12k. It is not yet known whether the actual payout is rounded or only its display is truncated. The model retains the nominal formula amount, represented internally as integer hundredths; results are conditional on that assumption. It does not treat the displayed 12k as an exact payout.
 
+## YAML editing
+
+The VS Code workspace settings in `.vscode/settings.json` select the Red Hat YAML extension for formatting on save, with two-space indentation, spaces inside mapping braces, a 120-character print width, and preserved prose wrapping. Longer inline mappings may still wrap. These settings apply only to YAML files in this workspace.
+
 ## Checks
 
 Ruff and ty are development dependencies installed automatically by `uv run`. Ruff handles linting, import ordering, Python syntax upgrades, and formatting with a 100-character line length. ty checks against Python 3.11, the project's minimum supported version. Both are configured in `pyproject.toml`.

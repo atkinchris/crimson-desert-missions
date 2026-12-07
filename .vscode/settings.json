@@ -1,0 +1,11 @@
+{
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "yaml.format.printWidth": 120,
+  "yaml.format.bracketSpacing": true,
+  "yaml.format.proseWrap": "preserve"
+}

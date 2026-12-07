@@ -3,7 +3,7 @@ resources: [funds, provisions, timber, stone, weapons]
 rules:
   extra_comrade_bonus_percent: 20
   # Cumulative totals, not the incremental bonuses shown in the source.
-  expert_bonus_percent_by_tier: {1: 10, 2: 40, 5: 100}
+  expert_bonus_percent_by_tier: { 1: 10, 2: 40, 5: 100 }
   bonus_combination: additive
   experts_count_as_comrades: true
   expert_speciality: reward_resource

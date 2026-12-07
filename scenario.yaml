@@ -2,11 +2,11 @@ schema_version: 1
 comrades: 20
 # Experts are part of the total above, not additional people.
 experts:
-  funds: {2: 4}
-  provisions: {1: 1, 2: 2}
-  timber: {2: 4}
-  stone: {2: 3}
-  weapons: {1: 1, 2: 1}
+  funds: { 2: 4 }
+  provisions: { 1: 1, 2: 2 }
+  timber: { 2: 4 }
+  stone: { 2: 3 }
+  weapons: { 1: 1, 2: 1 }
 # null means unconstrained. A mapping caps upfront costs, not net spending.
 # Omitted resources within a mapping are unconstrained.
 starting_resources: null
@@ -15,12 +15,12 @@ minimum_net: {}
 # These are explicit trade-off preferences, not in-game exchange rates.
 # Zero weights ignore resources in the primary objective; ties favour total net gains.
 profiles:
-  equal-unit-weights: {funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 1}
-  funds-provisions-timber-stone: {funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 0}
-  provisions-timber-stone: {funds: 0, provisions: 50, timber: 100, stone: 100, weapons: 0}
-  funds-emphasis: {funds: 100, provisions: 1, timber: 1, stone: 1, weapons: 1}
-  provisions-emphasis: {funds: 1, provisions: 100, timber: 1, stone: 1, weapons: 1}
-  timber-emphasis: {funds: 1, provisions: 1, timber: 100, stone: 1, weapons: 1}
-  stone-emphasis: {funds: 1, provisions: 1, timber: 1, stone: 100, weapons: 1}
-  weapons-emphasis: {funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 100}
-  timber-stone: {funds: 0, provisions: 1, timber: 100, stone: 100, weapons: 0}
+  equal-unit-weights: { funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 1 }
+  funds-provisions-timber-stone: { funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 0 }
+  provisions-timber-stone: { funds: 0, provisions: 50, timber: 100, stone: 100, weapons: 0 }
+  funds-emphasis: { funds: 100, provisions: 1, timber: 1, stone: 1, weapons: 1 }
+  provisions-emphasis: { funds: 1, provisions: 100, timber: 1, stone: 1, weapons: 1 }
+  timber-emphasis: { funds: 1, provisions: 1, timber: 100, stone: 1, weapons: 1 }
+  stone-emphasis: { funds: 1, provisions: 1, timber: 1, stone: 100, weapons: 1 }
+  weapons-emphasis: { funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 100 }
+  timber-stone: { funds: 0, provisions: 1, timber: 100, stone: 100, weapons: 0 }
