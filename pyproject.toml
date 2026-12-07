@@ -3,7 +3,11 @@ name = "crimson-desert-missions"
 version = "0.1.0"
 description = "Data and simultaneous mission allocation analysis"
 requires-python = ">=3.11"
-dependencies = ["PyYAML>=6.0,<7", "scipy>=1.14,<2"]
+dependencies = [
+    "PyYAML>=6.0,<7",
+    "rich>=15.0.0",
+    "scipy>=1.14,<2",
+]
 
 [tool.ruff]
 line-length = 100

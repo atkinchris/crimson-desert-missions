@@ -1,10 +1,13 @@
+import io
 import itertools
 import re
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -18,6 +21,7 @@ from optimise import (
     analyse,
     load_catalogue,
     load_scenario,
+    print_table,
 )
 
 
@@ -323,6 +327,50 @@ class OptimiserTests(unittest.TestCase):
         self.assertEqual(solution["gross_rewards"], {"funds": 10, "provisions": 0})
         self.assertEqual(solution["net"], {"funds": 10, "provisions": -1})
         self.assertEqual(solution["allocations"][0]["comrades"], 2)
+
+
+class OutputTests(unittest.TestCase):
+    def test_terminal_table_aligns_columns_and_wraps_names_to_fit(self):
+        resources = ("funds", "provisions", "timber", "stone", "weapons")
+        report = {
+            "reward_precision": "Nominal formula amounts.",
+            "mode": "profiles",
+            "solutions": [
+                {
+                    "profile": name,
+                    "weights": dict.fromkeys(resources, 1),
+                    "comrades_used": 20,
+                    "net": dict(zip(resources, values)),
+                    "upfront_costs": {},
+                    "allocations": [],
+                }
+                for name, values in [
+                    ("funds-provisions-timber-stone", (22740, 3110, 0, 0, 0)),
+                    ("[provisions]", (-14200, 25560, 12.5, 0, 0)),
+                ]
+            ],
+        }
+        for width in (80, 140):
+            with self.subTest(width=width):
+                output = io.StringIO()
+                with redirect_stdout(output), patch.dict("os.environ", {"COLUMNS": str(width)}):
+                    print_table(report, resources)
+                lines = output.getvalue().splitlines()
+                table_lines = [line for line in lines if line.startswith(("+", "|"))]
+                self.assertTrue(table_lines)
+                self.assertTrue(all(len(line) <= width for line in table_lines))
+                self.assertTrue(all(line.isascii() for line in table_lines))
+                rows = [line for line in table_lines if line.startswith("| ")]
+                separators = [[i for i, char in enumerate(line) if char == "|"] for line in rows]
+                self.assertEqual(len(separators[0]), len(resources) + 3)
+                self.assertTrue(all(positions == separators[0] for positions in separators))
+                rendered = "\n".join(table_lines)
+                for value in ("22,740", "-14,200", "25,560", "12.5", "[provisions]"):
+                    self.assertIn(value, rendered)
+                self.assertNotIn("---:", rendered)
+                self.assertNotIn("\x1b", output.getvalue())
+                if width == 140:
+                    self.assertIn("funds-provisions-timber-stone", rendered)
 
 
 if __name__ == "__main__":

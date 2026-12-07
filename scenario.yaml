@@ -17,9 +17,10 @@ minimum_net: {}
 profiles:
   equal-unit-weights: {funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 1}
   funds-provisions-timber-stone: {funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 0}
-  provisions-timber-stone: {funds: 0, provisions: 1, timber: 1, stone: 1, weapons: 0}
+  provisions-timber-stone: {funds: 0, provisions: 50, timber: 100, stone: 100, weapons: 0}
   funds-emphasis: {funds: 100, provisions: 1, timber: 1, stone: 1, weapons: 1}
   provisions-emphasis: {funds: 1, provisions: 100, timber: 1, stone: 1, weapons: 1}
   timber-emphasis: {funds: 1, provisions: 1, timber: 100, stone: 1, weapons: 1}
   stone-emphasis: {funds: 1, provisions: 1, timber: 1, stone: 100, weapons: 1}
   weapons-emphasis: {funds: 1, provisions: 1, timber: 1, stone: 1, weapons: 100}
+  timber-stone: {funds: 0, provisions: 1, timber: 100, stone: 100, weapons: 0}

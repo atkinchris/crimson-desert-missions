@@ -8,6 +8,9 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from rich import box
+from rich.console import Console
+from rich.table import Table
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import csc_matrix
 
@@ -480,14 +483,18 @@ def print_table(report: dict, resources: tuple[str, ...]) -> None:
         status = "complete" if report["enumeration_complete"] else "not established (limit reached)"
         print(f"Frontier enumeration: {status}.")
     print()
-    print("Combination | Comrades | " + " | ".join(f"Net {r}" for r in resources))
-    print("--- | ---: | " + " | ".join("---:" for _ in resources))
+    table = Table(title="Net resource gains", box=box.ASCII)
+    table.add_column("Combination", overflow="fold")
+    table.add_column("Comrades", justify="right", no_wrap=True)
+    for resource in resources:
+        table.add_column(resource.capitalize(), justify="right", no_wrap=True)
     for i, solution in enumerate(report["solutions"], 1):
-        name = solution.get("profile", str(i))
-        print(
-            f"{name} | {solution['comrades_used']} | "
-            + " | ".join(f"{solution['net'][r]:,}" for r in resources)
+        table.add_row(
+            solution.get("profile", str(i)),
+            str(solution["comrades_used"]),
+            *(f"{solution['net'][r]:,}" for r in resources),
         )
+    Console(markup=False, highlight=False, color_system=None).print(table)
     for i, solution in enumerate(report["solutions"], 1):
         print(f"\n{solution.get('profile', str(i))}:")
         print(

@@ -31,6 +31,8 @@ The `*-emphasis` profiles give one resource 100 times the weight of each other r
 
 Each result includes mission staffing and bonus expert assignments, total comrades used, upfront costs, gross rewards, and net gains. Negative net gains consume existing stock. Unlisted bonus experts may still fill ordinary staffing slots: their headcount counts, but their expertise adds no further bonus.
 
+The default output is an ASCII terminal table with right-aligned numbers and profile names that wrap to fit the terminal width. Use `--format json` for machine-readable output.
+
 ## What Pareto-optimal means
 
 **Pareto-optimal means you cannot gain more of one resource without giving up some of another.** Comparisons use net gains after costs, under the same available comrades, experts, budgets, and minimum net constraints.
