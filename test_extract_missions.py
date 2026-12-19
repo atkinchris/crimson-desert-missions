@@ -7,7 +7,6 @@ import yaml
 from extract_missions import (
     ROOT,
     Dispatch,
-    Drop,
     FormatError,
     decrypt,
     hashlittle,
@@ -17,18 +16,18 @@ from extract_missions import (
 )
 
 
-def dispatch(location, category="Farming", reward=None, extra=None):
-    drops = [Drop(extra, extra, None, 5, 5, 1.0)] if extra else []
+def dispatch(location, subtitle="Farming", reward=None):
     return Dispatch(
         location,
+        subtitle,
         "Node",
         "Provisions",
-        category,
+        "Farming",
         "provisions",
         "2-4",
         {"funds": 900},
         reward or {"provisions": 900},
-        drops,
+        [],
     )
 
 
@@ -58,26 +57,13 @@ class OutputTests(unittest.TestCase):
             ["Azerian (Farming)", "arboria (Farming)", "Capra (Farming)", "beighen (Farming)"],
         )
 
-    def test_variants_are_named_by_their_extra_item_then_their_reward(self):
-        names = mission_names(
-            [
-                dispatch("Farm"),
-                dispatch("Farm", extra="Milk"),
-                dispatch("Ranch", reward={"provisions": 1000}),
-                dispatch("Ranch", reward={"provisions": 1200}),
-                dispatch("Dock", category="Fishing"),
-            ]
-        )
+    def test_dispatches_are_named_by_place_and_subtitle_and_must_be_unique(self):
         self.assertEqual(
-            names,
-            [
-                "Farm (Farming)",
-                "Farm (Farming), Milk",
-                "Ranch (Farming), 1000 provisions",
-                "Ranch (Farming), 1200 provisions",
-                "Dock (Fishing)",
-            ],
+            mission_names([dispatch("Farm", "Apple Harvesting"), dispatch("Farm", "Milking")]),
+            ["Farm (Apple Harvesting)", "Farm (Milking)"],
         )
+        with self.assertRaisesRegex(FormatError, "share a name: Farm \\(Milking\\)"):
+            mission_names([dispatch("Farm", "Milking"), dispatch("Farm", "Milking")])
 
     def test_update_replaces_only_the_missions_section(self):
         original = (ROOT / "missions.yaml").read_text()

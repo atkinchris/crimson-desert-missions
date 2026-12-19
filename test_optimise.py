@@ -185,7 +185,7 @@ class OptimiserTests(unittest.TestCase):
     def test_additive_bonuses_match_nominal_rosebay_examples(self):
         catalogue = load_catalogue(ROOT / "missions.yaml")
         rosebay = next(
-            m for m in catalogue.missions if m.name == "Redtree Forest (Farming), Rosebay"
+            m for m in catalogue.missions if m.name == "Redtree Forest (Rosebay Gathering)"
         )
         catalogue = replace(catalogue, missions=(rosebay,))
         expected = {

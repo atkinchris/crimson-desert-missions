@@ -2,12 +2,12 @@
 
 `missions.yaml` contains the mission catalogue, integer costs and base rewards, staffing ranges, and shared rules. `scenario.yaml` contains the available comrades, expert roster, optional starting resource budgets, optional minimum net gains, and example trade-off preferences. The missions in `missions.yaml` are extracted from the game files; see [Updating missions from game data](#updating-missions-from-game-data). `missions.md` is the original hand transcription, kept for reference; use the YAML for calculations.
 
-Mission names are unique. Extracted names take the form `Location (Category)`; where a location has more than one dispatch of that category, the extra item the variant also rewards is appended, such as `Redtree Forest (Farming), Rosebay`. Staffing is a range such as `8-10` or a fixed integer such as `2`. Costs and rewards map resource names to amounts:
+Mission names are unique. Extracted names match the game: the place name, then the dispatch's subtitle in brackets, such as `Glenbright Farm (Apple Harvesting)`. Staffing is a range such as `8-10` or a fixed integer such as `2`. Costs and rewards map resource names to amounts:
 
 Missions unlock as the game progresses, so each one has an `available` flag. The optimiser only considers missions marked `available: true`; unavailable missions are still validated. Set the flag to `true` when a mission unlocks.
 
 ```yaml
-- name: Tinkerton Dig Site (Strengthening)
+- name: Tinkerton Dig Site (Excavation Site Protection)
   available: true
   comrades: 8-10
   costs: { provisions: 450 }

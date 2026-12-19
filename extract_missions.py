@@ -19,6 +19,7 @@ How the data fits together:
     factionnode (one row per map location)
       -> knowledge key   -> knowledgeinfo row name -> English place name
       -> dispatch records: operation group, comrades, costs, drop sets, category
+           -> localstringinfo -> English subtitle, such as "Apple Harvesting"
            -> dropsetinfo -> items and quantities
                  -> iteminfo (Money_Camp_* items are the camp resources)
 
@@ -412,6 +413,7 @@ class Drop:
 @dataclass(frozen=True)
 class Dispatch:
     location: str
+    subtitle: str
     location_id: str
     operation: str
     category: str
@@ -456,6 +458,23 @@ def read_drop_sets(
         else:
             drop_sets[row.key] = drops
     return drop_sets
+
+
+def read_local_strings(archive: Archive, text: dict[str, str]) -> dict[int, str]:
+    """Map each ``localstringinfo`` row key to its English text.
+
+    A row ends with its text key as decimal digits, preceded by their u32 length.
+    """
+    strings = {}
+    for row in read_table(archive, "localstringinfo"):
+        digits = re.search(rb"\d+$", row.body)
+        if digits is None or digits.start() < 4:
+            continue
+        (length,) = struct.unpack_from("<I", row.body, digits.start() - 4)
+        value = text.get(digits.group().decode())
+        if length == len(digits.group()) and value is not None:
+            strings[row.key] = value
+    return strings
 
 
 def find_dispatch_records(body: bytes, operation_groups: set[int]) -> list[int]:
@@ -543,6 +562,7 @@ def extract_dispatches(tables: Archive, text: dict[str, str]) -> list[Dispatch]:
 
     drop_sets = read_drop_sets(tables, camp_items, text)
     knowledge = {row.key: row.name for row in read_table(tables, "knowledgeinfo")}
+    local_strings = read_local_strings(tables, text)
 
     dispatches = []
     for location in read_table(tables, "factionnode"):
@@ -556,6 +576,12 @@ def extract_dispatches(tables: Archive, text: dict[str, str]) -> list[Dispatch]:
             record = read_dispatch(location.body, offset, label, camp_items)
             if record is None:
                 continue
+            # The u32 just before a dispatch record is the localstringinfo key of the
+            # subtitle the game shows under the place name.
+            (subtitle_key,) = struct.unpack_from("<I", location.body, offset - 4)
+            subtitle = local_strings.get(subtitle_key)
+            if subtitle is None:
+                raise FormatError(f"{label}: no English subtitle for the dispatch at {offset}")
             require(all(key in drop_sets for key in record.drop_sets), f"{label}: unknown drop set")
             if place_name is None:
                 raise FormatError(f"{label}: no English place name")
@@ -574,6 +600,7 @@ def extract_dispatches(tables: Archive, text: dict[str, str]) -> list[Dispatch]:
             dispatches.append(
                 Dispatch(
                     location=place_name,
+                    subtitle=subtitle,
                     location_id=location.name,
                     operation=operation,
                     category=record.category,
@@ -592,23 +619,10 @@ def extract_dispatches(tables: Archive, text: dict[str, str]) -> list[Dispatch]:
 
 
 def mission_names(dispatches: list[Dispatch]) -> list[str]:
-    """Name each dispatch "Location (Category)", adding detail where that is ambiguous.
-
-    A location's variants usually differ by an extra item, such as milk or apples, so that
-    item is added to the name. If names still clash, the reward amounts are added too.
-    """
-    bases = [f"{dispatch.location} ({dispatch.category})" for dispatch in dispatches]
-    names = []
-    for base, dispatch in zip(bases, dispatches):
-        extras = [drop.item for drop in dispatch.drops if not drop.resource]
-        names.append(f"{base}, {', '.join(extras)}" if bases.count(base) > 1 and extras else base)
-    names = [
-        name
-        if names.count(name) == 1
-        else f"{name}, {', '.join(f'{amount} {res}' for res, amount in dispatch.reward.items())}"
-        for name, dispatch in zip(names, dispatches)
-    ]
-    require(len(set(names)) == len(names), "Could not give every dispatch a unique name")
+    """Name each dispatch as the game shows it: place name, then subtitle in brackets."""
+    names = [f"{dispatch.location} ({dispatch.subtitle})" for dispatch in dispatches]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    require(not duplicates, f"Several dispatches share a name: {', '.join(duplicates)}")
     return names
 
 
