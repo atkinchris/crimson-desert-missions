@@ -12,6 +12,7 @@ from extract_missions import (
     decrypt,
     hashlittle,
     mission_names,
+    missions_yaml,
     update_catalogue,
 )
 
@@ -41,6 +42,22 @@ class FormatTests(unittest.TestCase):
 
 
 class OutputTests(unittest.TestCase):
+    def test_missions_are_ordered_by_reward_resource_then_name(self):
+        output = missions_yaml(
+            [
+                dispatch("beighen", reward={"timber": 1}),
+                dispatch("Capra"),
+                dispatch("Azerian", reward={"funds": 1}),
+                dispatch("arboria"),
+            ],
+            ["funds", "provisions", "timber"],
+            set(),
+        )
+        self.assertEqual(
+            [m["name"] for m in yaml.safe_load(output)["missions"]],
+            ["Azerian (Farming)", "arboria (Farming)", "Capra (Farming)", "beighen (Farming)"],
+        )
+
     def test_variants_are_named_by_their_extra_item_then_their_reward(self):
         names = mission_names(
             [

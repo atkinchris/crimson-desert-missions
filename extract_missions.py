@@ -628,10 +628,18 @@ def missions_yaml(dispatches: list[Dispatch], resources: list[str], available: s
 
     Only dispatches with a guaranteed camp-resource reward are included; the optimiser has no
     way to value random or non-resource rewards such as fish or gold bars.
+
+    Missions are ordered by reward resource, in the catalogue's resource order, then by name.
     """
     usable = [dispatch for dispatch in dispatches if dispatch.reward]
+
+    def order(mission: tuple[str, Dispatch]) -> tuple[int, str]:
+        name, dispatch = mission
+        reward = min(resources.index(resource) for resource in dispatch.reward)
+        return reward, name.casefold()
+
     lines = ["missions:"]
-    for name, dispatch in zip(mission_names(usable), usable):
+    for name, dispatch in sorted(zip(mission_names(usable), usable), key=order):
         lines += [
             f"  - name: {yaml_scalar(name)}",
             f"    available: {'true' if name in available else 'false'}",
