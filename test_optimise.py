@@ -1,11 +1,9 @@
 import io
 import itertools
-import re
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from dataclasses import replace
-from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
 
@@ -84,55 +82,6 @@ def exhaustive_frontier(optimiser):
 
 
 class DataTests(unittest.TestCase):
-    def test_yaml_preserves_every_source_mission(self):
-        catalogue = load_catalogue(ROOT / "missions.yaml")
-        aliases = {
-            "c": "comrades",
-            "f": "funds",
-            "p": "provisions",
-            "t": "timber",
-            "s": "stone",
-            "w": "weapons",
-        }
-
-        def amount(raw):
-            return int(Decimal(raw.removesuffix("k")) * (1000 if raw.endswith("k") else 1))
-
-        source = {}
-        for line in (ROOT / "missions.md").read_text().splitlines():
-            if not re.search(r" - \d", line):
-                continue
-            match = re.fullmatch(
-                r"(.+) - (\d+)(?:-(\d+))?\s*(?:comrades|c)\s*\+ (.+) -> ([\d.]+k?) (\w+)",
-                line,
-            )
-            assert match is not None, line
-            name, minimum, maximum, costs, reward, resource = match.groups()
-            parsed_costs = {}
-            for cost in costs.split(" + "):
-                raw, unit = cost.split()
-                parsed_costs[aliases.get(unit, unit)] = amount(raw)
-            source[name] = (
-                int(minimum),
-                int(maximum or minimum),
-                tuple(parsed_costs.get(r, 0) for r in catalogue.resources),
-                aliases.get(resource, resource),
-                amount(reward),
-            )
-        self.assertEqual(
-            source,
-            {
-                mission.name: (
-                    mission.minimum,
-                    mission.maximum,
-                    mission.costs,
-                    mission.resource,
-                    mission.amount,
-                )
-                for mission in catalogue.missions
-            },
-        )
-
     def test_invalid_staffing_rewards_and_duplicate_names_are_rejected(self):
         original = yaml.safe_load((ROOT / "missions.yaml").read_text())
         first = original["missions"][0]
@@ -217,7 +166,9 @@ class OptimiserTests(unittest.TestCase):
 
     def test_additive_bonuses_match_nominal_rosebay_examples(self):
         catalogue = load_catalogue(ROOT / "missions.yaml")
-        rosebay = next(m for m in catalogue.missions if m.name == "Redtree Forest (Rosebay)")
+        rosebay = next(
+            m for m in catalogue.missions if m.name == "Redtree Forest (Farming), Rosebay"
+        )
         catalogue = replace(catalogue, missions=(rosebay,))
         expected = {
             None: (7200, 8640, 10080),

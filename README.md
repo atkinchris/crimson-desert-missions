@@ -1,14 +1,14 @@
 # Crimson Desert mission optimisation
 
-`missions.yaml` contains the mission catalogue, integer costs and base rewards, staffing ranges, and shared rules. `scenario.yaml` contains the available comrades, expert roster, optional starting resource budgets, optional minimum net gains, and example trade-off preferences. `missions.md` is the original transcription; use the YAML for calculations.
+`missions.yaml` contains the mission catalogue, integer costs and base rewards, staffing ranges, and shared rules. `scenario.yaml` contains the available comrades, expert roster, optional starting resource budgets, optional minimum net gains, and example trade-off preferences. The missions in `missions.yaml` are extracted from the game files; see [Updating missions from game data](#updating-missions-from-game-data). `missions.md` is the original hand transcription, kept for reference; use the YAML for calculations.
 
-Mission names are unique; no generated identifiers are needed. Staffing is a range such as `8-10` or a fixed integer such as `2`. Costs and rewards map resource names to amounts:
+Mission names are unique. Extracted names take the form `Location (Category)`; where a location has more than one dispatch of that category, the extra item the variant also rewards is appended, such as `Redtree Forest (Farming), Rosebay`. Staffing is a range such as `8-10` or a fixed integer such as `2`. Costs and rewards map resource names to amounts:
 
 ```yaml
-- name: Tinkerton Dig Site
+- name: Tinkerton Dig Site (Strengthening)
   comrades: 8-10
   costs: { provisions: 450 }
-  reward: { funds: 10000 }
+  reward: { funds: 10800 }
 ```
 
 ## Running the analysis
@@ -32,6 +32,25 @@ The `*-emphasis` profiles give one resource 100 times the weight of each other r
 Each result includes mission staffing and bonus expert assignments, total comrades used, upfront costs, gross rewards, and net gains. Negative net gains consume existing stock. Unlisted bonus experts may still fill ordinary staffing slots: their headcount counts, but their expertise adds no further bonus.
 
 The default output is an ASCII terminal table with right-aligned numbers and profile names that wrap to fit the terminal width. Use `--format json` for machine-readable output.
+
+## Updating missions from game data
+
+`extract_missions.py` reads the dispatch missions directly from the game's archives and rewrites the `missions:` section of `missions.yaml`. Everything above that section, including the rules and their comments, is kept byte for byte. Run it again after a game update.
+
+1. Copy the `0008` (game tables) and `0020` (English text) folders from the Crimson Desert install folder into `game_data/`. That folder is ignored by Git.
+2. Run the extractor:
+
+```bash
+uv run extract_missions.py
+uv run extract_missions.py --details game_data/dispatches.json
+uv run extract_missions.py --game-dir /path/to/Crimson\ Desert --missions another-catalogue.yaml
+```
+
+`--details` also writes every dispatch as JSON, including the ones left out of the catalogue and every item each dispatch drops.
+
+Only dispatches with a guaranteed camp-resource reward are written to the catalogue. Banking dispatches, which pay out gold bars, are omitted because the optimiser has no way to value them. Extra items, such as the milk from a ranch dispatch or the random fish from a fishing dispatch, are also left out of the rewards for the same reason.
+
+The script validates every structure it reads. If a game update changes a file format, it stops with an error naming what changed rather than writing incorrect values. The formats follow [crimson-rs](https://github.com/bbfox0703/crimson-rs), [crimson-desert-unpacker](https://github.com/lazorr410/crimson-desert-unpacker) and [CrimsonDesertTools](https://github.com/MrIkso/CrimsonDesertTools); the docstrings in the script describe each one.
 
 ## What Pareto-optimal means
 
