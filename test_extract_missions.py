@@ -76,12 +76,22 @@ class OutputTests(unittest.TestCase):
                 [
                     {
                         "name": "Bounty's Net (Farming)",
+                        "available": False,
                         "comrades": "2-4",
                         "costs": {"funds": 900},
                         "reward": {"provisions": 480},
                     }
                 ],
             )
+
+            path.write_text(updated.replace("available: false", "available: true"))
+            missing = update_catalogue(path, [dispatch("Bounty's Net"), dispatch("Farm")])
+            self.assertEqual(missing, [])
+            self.assertEqual(
+                [(m["name"], m["available"]) for m in yaml.safe_load(path.read_text())["missions"]],
+                [("Bounty's Net (Farming)", True), ("Farm (Farming)", False)],
+            )
+            self.assertEqual(update_catalogue(path, [dispatch("Farm")]), ["Bounty's Net (Farming)"])
 
             path.write_text(original + "extra: 1\n")
             with self.assertRaisesRegex(FormatError, "must be the last"):

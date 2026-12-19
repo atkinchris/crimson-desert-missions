@@ -11,7 +11,8 @@ Then run:
 
 This replaces the ``missions:`` section of ``missions.yaml`` with every dispatch that has a
 guaranteed camp-resource reward. Everything above that section, including rules and comments,
-is kept exactly as it is.
+is kept exactly as it is. Each mission keeps its ``available`` flag from the existing file,
+matched by name; missions new to the file start unavailable.
 
 How the data fits together:
 
@@ -622,7 +623,7 @@ def yaml_amounts(amounts: dict[str, int], resources: list[str]) -> str:
     return "{ " + ", ".join(f"{resource}: {amount}" for resource, amount in ordered) + " }"
 
 
-def missions_yaml(dispatches: list[Dispatch], resources: list[str]) -> str:
+def missions_yaml(dispatches: list[Dispatch], resources: list[str], available: set[str]) -> str:
     """The ``missions:`` section, in the same layout as the hand-written catalogue.
 
     Only dispatches with a guaranteed camp-resource reward are included; the optimiser has no
@@ -633,6 +634,7 @@ def missions_yaml(dispatches: list[Dispatch], resources: list[str]) -> str:
     for name, dispatch in zip(mission_names(usable), usable):
         lines += [
             f"  - name: {yaml_scalar(name)}",
+            f"    available: {'true' if name in available else 'false'}",
             f"    comrades: {yaml_scalar(dispatch.comrades)}",
             f"    costs: {yaml_amounts(dispatch.costs, resources)}",
             f"    reward: {yaml_amounts(dispatch.reward, resources)}",
@@ -640,19 +642,25 @@ def missions_yaml(dispatches: list[Dispatch], resources: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def update_catalogue(path: Path, dispatches: list[Dispatch]) -> None:
-    """Replace the ``missions:`` section of a catalogue, keeping everything before it as is."""
+def update_catalogue(path: Path, dispatches: list[Dispatch]) -> list[str]:
+    """Replace the ``missions:`` section of a catalogue, keeping everything before it as is.
+
+    Returns the names of available missions that are no longer in the game data, so they can
+    be checked: a game update may have renamed them or changed what makes them distinct.
+    """
     original = path.read_text()
     match = re.search(r"^missions:", original, re.MULTILINE)
     if match is None:
         raise FormatError(f"{path}: no top-level 'missions:' section")
-    resources = yaml.safe_load(original)["resources"]
-    updated = original[: match.start()] + missions_yaml(dispatches, resources)
+    data = yaml.safe_load(original)
+    available = {mission["name"] for mission in data["missions"] if mission.get("available")}
+    updated = original[: match.start()] + missions_yaml(dispatches, data["resources"], available)
     require(
-        set(yaml.safe_load(updated)) == set(yaml.safe_load(original)),
+        set(yaml.safe_load(updated)) == set(data),
         f"{path}: 'missions:' must be the last top-level section",
     )
     path.write_text(updated)
+    return sorted(available - {mission["name"] for mission in yaml.safe_load(updated)["missions"]})
 
 
 def main() -> None:
@@ -679,7 +687,7 @@ def main() -> None:
     try:
         text = read_english_text(Archive(args.game_dir / ENGLISH_TEXT_GROUP))
         dispatches = extract_dispatches(Archive(args.game_dir / GAME_TABLES_GROUP), text)
-        update_catalogue(args.missions, dispatches)
+        missing = update_catalogue(args.missions, dispatches)
     except FormatError as error:
         sys.exit(f"error: {error}")
 
@@ -692,6 +700,11 @@ def main() -> None:
         f"Found {len(dispatches)} dispatches; wrote {usable} with guaranteed camp-resource "
         f"rewards to {args.missions}."
     )
+    if missing:
+        print("These available missions are no longer in the game data; mark their")
+        print("replacements available if they were renamed:")
+        for name in missing:
+            print(f"  {name}")
 
 
 if __name__ == "__main__":

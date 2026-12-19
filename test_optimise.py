@@ -93,6 +93,7 @@ class DataTests(unittest.TestCase):
             ("comrades", {"min": 8, "max": 10}),
             ("reward", {}),
             ("reward", {"funds": 10000, "provisions": 450}),
+            ("available", "yes"),
         ]
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "missions.yaml"
@@ -110,6 +111,23 @@ class DataTests(unittest.TestCase):
                         load_catalogue(path)
             path.write_text(yaml.safe_dump({**original, "missions": [first, first]}))
             with self.assertRaisesRegex(ValueError, "Mission names must be unique"):
+                load_catalogue(path)
+
+    def test_unavailable_missions_are_validated_but_excluded(self):
+        original = yaml.safe_load((ROOT / "missions.yaml").read_text())
+        first = {**original["missions"][0], "available": True}
+        hidden = {**first, "name": "Hidden", "available": False}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "missions.yaml"
+            path.write_text(yaml.safe_dump({**original, "missions": [first, hidden]}))
+            self.assertEqual([m.name for m in load_catalogue(path).missions], [first["name"]])
+            path.write_text(
+                yaml.safe_dump({**original, "missions": [hidden, {**hidden, "comrades": 0}]})
+            )
+            with self.assertRaises(ValueError):
+                load_catalogue(path)
+            path.write_text(yaml.safe_dump({**original, "missions": [hidden]}))
+            with self.assertRaisesRegex(ValueError, "At least one mission must be available"):
                 load_catalogue(path)
 
     def test_invalid_rosters_and_weights_are_rejected(self):

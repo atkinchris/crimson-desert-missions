@@ -13,410 +13,512 @@ rules:
   location_variants_can_run_together: true
 missions:
   - name: Arboria Craftshop (Ranching)
+    available: true
     comrades: 2-9
     costs: { funds: 450 }
     reward: { provisions: 300 }
   - name: Oakenshield Manor (Strengthening)
+    available: true
     comrades: 2-4
     costs: { provisions: 120 }
     reward: { funds: 1900 }
   - name: Capra Pasture (Farming)
+    available: true
     comrades: 2-4
     costs: { funds: 1000 }
     reward: { provisions: 1000 }
   - name: North Hernand Fishing Dock (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 450 }
     reward: { provisions: 830 }
   - name: Bluemont Cask House (Foodprocessing)
+    available: true
     comrades: 2-4
     costs: { funds: 1100 }
     reward: { provisions: 1100 }
   - name: Karin Quarry (Mining)
+    available: true
     comrades: 2-4
     costs: { funds: 850, provisions: 80 }
     reward: { stone: 780 }
   - name: Nas River Fishing Dock (Fishing)
+    available: true
     comrades: 2
     costs: { funds: 600 }
     reward: { provisions: 1300 }
   - name: Bloomwood Ranch (Ranching)
+    available: true
     comrades: 2-4
     costs: { funds: 900 }
     reward: { provisions: 1100 }
   - name: Bloomwood Ranch (Ranching), Milk
+    available: true
     comrades: 2-4
     costs: { funds: 1200 }
     reward: { provisions: 1200 }
   - name: Muckroot Ranch (Ranching)
+    available: true
     comrades: 2-4
     costs: { funds: 1300 }
     reward: { provisions: 1300 }
   - name: Perwin Quarry (Mining)
+    available: false
     comrades: 5-7
     costs: { funds: 2300, provisions: 225 }
     reward: { stone: 2400 }
   - name: Timberham Sawmill (Logging)
+    available: false
     comrades: 2-4
     costs: { funds: 900, provisions: 90 }
     reward: { timber: 790 }
   - name: Warspike Spearmaker (Forging)
+    available: true
     comrades: 2-4
     costs: { funds: 1400, provisions: 140, stone: 140 }
     reward: { weapons: 720 }
   - name: Hillside Manor (Strengthening)
+    available: true
     comrades: 2-4
     costs: { provisions: 100 }
     reward: { funds: 1800 }
   - name: Rodbel Fishing Dock (Fishing)
+    available: true
     comrades: 2
     costs: { funds: 600 }
     reward: { provisions: 1400 }
   - name: Coalvale Workshop (Logging)
+    available: true
     comrades: 2-4
     costs: { funds: 900, provisions: 90 }
     reward: { timber: 790 }
   - name: Southern Quarry (Mining)
+    available: false
     comrades: 5-7
     costs: { funds: 1300, provisions: 140 }
     reward: { stone: 1400 }
   - name: Vellua (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 300 }
     reward: { provisions: 480 }
   - name: Bounty's Net (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 300 }
     reward: { provisions: 480 }
   - name: Pollengarth Apiary (Ranching)
+    available: true
     comrades: 5-7
     costs: { funds: 3500 }
     reward: { provisions: 3500 }
   - name: Glenbright Farm (Farming)
+    available: true
     comrades: 2-4
     costs: { funds: 900 }
     reward: { provisions: 1100 }
   - name: Glenbright Farm (Farming), Apple
+    available: true
     comrades: 2-4
     costs: { funds: 900 }
     reward: { provisions: 900 }
   - name: Calphade Logging Camp (Logging)
+    available: true
     comrades: 5-7
     costs: { funds: 2000, provisions: 200 }
     reward: { timber: 2100 }
   - name: Calphade Farmhouse (Farming), Parsley
+    available: true
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Calphade Farmhouse (Farming), Wheat
+    available: true
     comrades: 5-7
     costs: { funds: 3200 }
     reward: { provisions: 3200 }
   - name: Pecus Ranch (Ranching), Milk
+    available: false
     comrades: 5-7
     costs: { funds: 3700 }
     reward: { provisions: 3700 }
   - name: Pecus Ranch (Ranching), Egg
+    available: false
     comrades: 5-7
     costs: { funds: 3700 }
     reward: { provisions: 3700 }
   - name: Meadowlark Ranch (Ranching), Lean Bird Meat
+    available: false
     comrades: 5-7
     costs: { funds: 3600 }
     reward: { provisions: 3600 }
   - name: Meadowlark Ranch (Ranching), Milk
+    available: false
     comrades: 5-7
     costs: { funds: 3700 }
     reward: { provisions: 3700 }
   - name: Horseshoe Lake Perch (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 450 }
     reward: { provisions: 1100 }
   - name: Azerian Manor (Strengthening)
+    available: true
     comrades: 5-7
     costs: { provisions: 240 }
     reward: { funds: 5500 }
   - name: Furlington Farm (Farming)
+    available: true
     comrades: 5-7
     costs: { funds: 2200 }
     reward: { provisions: 3400 }
   - name: Furlington Farm (Farming), Tomato
+    available: true
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Hayscent Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Lacus Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Canalside Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3100 }
     reward: { provisions: 3100 }
   - name: Rustleleaf Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Sungrove Manor (Strengthening)
+    available: false
     comrades: 5-7
     costs: { provisions: 225 }
     reward: { funds: 5300 }
   - name: Bluebell Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Greenfield Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 2400 }
     reward: { provisions: 3400 }
   - name: Greenfield Farm (Farming), Turnip
+    available: false
     comrades: 5-7
     costs: { funds: 3200 }
     reward: { provisions: 3200 }
   - name: Stonewell Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3300 }
     reward: { provisions: 3300 }
   - name: Cowbell Ranch (Ranching)
+    available: false
     comrades: 2-9
     costs: { funds: 450 }
     reward: { provisions: 300 }
   - name: Hayroof Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 1200 }
     reward: { provisions: 1700 }
   - name: Hayroof Farm (Farming), Apple
+    available: false
     comrades: 5-7
     costs: { funds: 3100 }
     reward: { provisions: 3100 }
   - name: Slopeseed Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3200 }
     reward: { provisions: 3200 }
   - name: Whitemill Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Sundell Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Seedrow Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Cattlefold Ranch (Ranching)
+    available: false
     comrades: 5-7
     costs: { funds: 3700 }
     reward: { provisions: 3700 }
   - name: Greenpond Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3200 }
     reward: { provisions: 3200 }
   - name: Vinewood Winery (Foodprocessing)
+    available: false
     comrades: 5-7
     costs: { funds: 3500 }
     reward: { provisions: 3500 }
   - name: Ironbarrel Armory (Forging)
+    available: false
     comrades: 5-7
     costs: { funds: 2200, provisions: 225, stone: 225 }
     reward: { weapons: 1500 }
   - name: Stronghelm Forge (Forging)
+    available: false
     comrades: 5-7
     costs: { funds: 2500, provisions: 240, stone: 240 }
     reward: { weapons: 1600 }
   - name: Burnhand Quarry (Mining)
+    available: true
     comrades: 5-7
     costs: { funds: 2500, provisions: 270 }
     reward: { stone: 3000 }
   - name: Springdale Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3600 }
     reward: { provisions: 3600 }
   - name: Honeywood Apiary (Ranching)
+    available: false
     comrades: 5-7
     costs: { funds: 3300 }
     reward: { provisions: 3300 }
   - name: Crescent Lake (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 450 }
     reward: { provisions: 970 }
   - name: Thornbriar Food Storage (Strengthening)
+    available: false
     comrades: 5-7
     costs: { provisions: 210 }
     reward: { funds: 5100 }
   - name: Ironwood Farm (Farming)
+    available: false
     comrades: 5-7
     costs: { funds: 3400 }
     reward: { provisions: 3400 }
   - name: Silvermoon Tradehouse (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 300 }
     reward: { provisions: 540 }
   - name: Smugglers' Dock (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 450 }
     reward: { provisions: 1200 }
   - name: Reventine Winery (Foodprocessing)
+    available: true
     comrades: 5-7
     costs: { funds: 3500 }
     reward: { provisions: 3500 }
   - name: Port Delesyia (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 300 }
     reward: { provisions: 600 }
   - name: Salt Mine (Mining)
+    available: false
     comrades: 8-10
     costs: { funds: 7200 }
     reward: { provisions: 7200 }
   - name: Tinkerton Dig Site (Strengthening)
+    available: true
     comrades: 8-10
     costs: { provisions: 450 }
     reward: { funds: 10800 }
   - name: Fullharvest Farm (Farming), Lavender
+    available: true
     comrades: 8-10
     costs: { funds: 6900 }
     reward: { provisions: 6900 }
   - name: Fullharvest Farm (Farming)
+    available: false
     comrades: 8-10
     costs: { funds: 4500 }
     reward: { provisions: 6800 }
   - name: Elderglen Plantation (Farming)
+    available: true
     comrades: 8-10
     costs: { funds: 6700 }
     reward: { provisions: 6700 }
   - name: Sweetbloom Plantation (Farming)
+    available: true
     comrades: 8-10
     costs: { funds: 6600 }
     reward: { provisions: 6600 }
   - name: Gorthak Ironworks (Forging)
+    available: false
     comrades: 8-10
     costs: { funds: 5400, provisions: 540, stone: 540 }
     reward: { weapons: 3600 }
   - name: Gorthak Logging Camp (Logging)
+    available: false
     comrades: 8-10
     costs: { funds: 4500, provisions: 450 }
     reward: { timber: 4700 }
   - name: Windrose Farm (Farming)
+    available: false
     comrades: 8-10
     costs: { funds: 6700 }
     reward: { provisions: 6700 }
   - name: Stoneward Harbor (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 300 }
     reward: { provisions: 660 }
   - name: Steelspike Armory (Forging)
+    available: false
     comrades: 8-10
     costs: { funds: 4500, provisions: 450, stone: 450 }
     reward: { weapons: 3000 }
   - name: Rustfield Scrapyard (Forging)
+    available: false
     comrades: 5-7
     costs: { funds: 2700, provisions: 270, stone: 270 }
     reward: { weapons: 1800 }
   - name: Dewhaven Logging Camp (Logging)
+    available: false
     comrades: 8-10
     costs: { funds: 5200, provisions: 520 }
     reward: { timber: 5300 }
   - name: Lake Mistwood (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 600 }
     reward: { provisions: 1600 }
   - name: Cornfield Farmhouse (Farming)
+    available: false
     comrades: 8-10
     costs: { funds: 6700 }
     reward: { provisions: 6700 }
   - name: Estuary Dock (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 600 }
     reward: { provisions: 1700 }
   - name: Fisher's Haven (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 300 }
     reward: { provisions: 600 }
   - name: Gearmelt Confectionery (Foodprocessing)
+    available: false
     comrades: 8-10
     costs: { funds: 7000 }
     reward: { provisions: 7000 }
   - name: Cacao Farm (Farming)
+    available: false
     comrades: 8-10
     costs: { funds: 7100 }
     reward: { provisions: 7100 }
   - name: Gearmelt Confectionery Storehouse (Foodprocessing)
+    available: false
     comrades: 8-10
     costs: { funds: 7100 }
     reward: { provisions: 7100 }
   - name: Sequoia Forest (Logging)
+    available: false
     comrades: 8-10
     costs: { funds: 2200, provisions: 240 }
     reward: { timber: 2300 }
   - name: Beighen (Logging)
+    available: true
     comrades: 5-7
     costs: { funds: 2300, provisions: 225 }
     reward: { timber: 2400 }
   - name: Skoghorn Dock (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 600 }
     reward: { provisions: 1500 }
   - name: Skoghorn Ranch (Ranching)
+    available: false
     comrades: 8-10
     costs: { funds: 6400 }
     reward: { provisions: 6400 }
   - name: Skoghorn Farm (Farming)
+    available: false
     comrades: 8-10
     costs: { funds: 6900 }
     reward: { provisions: 6900 }
   - name: Svinholt Ranch (Ranching)
+    available: false
     comrades: 8-10
     costs: { funds: 7000 }
     reward: { provisions: 7000 }
   - name: Halbert Harpoonery (Logging)
+    available: false
     comrades: 8-10
     costs: { funds: 3600, provisions: 360 }
     reward: { timber: 3800 }
   - name: Skallcove (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 600 }
     reward: { provisions: 1500 }
   - name: Vannstein Lake (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 600 }
     reward: { provisions: 1500 }
   - name: Odeck Pier (Fishing)
+    available: false
     comrades: 2
     costs: { funds: 450 }
     reward: { provisions: 970 }
   - name: Redsand Farm (Farming)
+    available: false
     comrades: 8-10
     costs: { funds: 6800 }
     reward: { provisions: 6800 }
   - name: Arcosa (Strengthening)
+    available: false
     comrades: 8-10
     costs: { provisions: 550 }
     reward: { funds: 11200 }
   - name: Saltroad Trading Post (Forging)
+    available: false
     comrades: 8-10
     costs: { funds: 4500, provisions: 450, stone: 450 }
     reward: { weapons: 3000 }
   - name: Muiquun (Forging)
+    available: false
     comrades: 8-10
     costs: { funds: 3000, provisions: 300, stone: 300 }
     reward: { weapons: 2100 }
   - name: Crimson Mountains Fortress (Mining)
+    available: false
     comrades: 8-10
     costs: { funds: 4800, provisions: 720 }
     reward: { stone: 5000 }
   - name: Fort Manub (Mining)
+    available: false
     comrades: 8-10
     costs: { funds: 4500, provisions: 450 }
     reward: { stone: 4600 }
   - name: Redtree Forest (Farming), Begonia
+    available: true
     comrades: 8-10
     costs: { funds: 7000 }
     reward: { provisions: 7000 }
   - name: Redtree Forest (Farming), Rosebay
+    available: true
     comrades: 8-10
     costs: { funds: 7200 }
     reward: { provisions: 7200 }

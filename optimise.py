@@ -108,6 +108,7 @@ def load_catalogue(path: Path) -> Catalogue:
     if not isinstance(data["missions"], list) or not data["missions"]:
         raise ValueError("missions must be a non-empty list")
     missions = []
+    names = []
     for entry in data["missions"]:
         entry = mapping(entry, "mission")
         comrades = entry["comrades"]
@@ -124,6 +125,11 @@ def load_catalogue(path: Path) -> Catalogue:
         if len(reward) != 1:
             raise ValueError("Mission reward must contain exactly one resource")
         resource, amount = next(iter(reward.items()))
+        if type(entry["available"]) is not bool:
+            raise ValueError("Mission available must be true or false")
+        if not entry["available"]:
+            names.append(text(entry["name"], "mission name"))
+            continue
         missions.append(
             Mission(
                 text(entry["name"], "mission name"),
@@ -134,8 +140,11 @@ def load_catalogue(path: Path) -> Catalogue:
                 amount,
             )
         )
-    if len({mission.name for mission in missions}) != len(missions):
+        names.append(missions[-1].name)
+    if len(set(names)) != len(names):
         raise ValueError("Mission names must be unique")
+    if not missions:
+        raise ValueError("At least one mission must be available")
     return Catalogue(
         resources,
         integer(rules["extra_comrade_bonus_percent"], "extra comrade bonus"),

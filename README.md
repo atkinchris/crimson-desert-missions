@@ -4,8 +4,11 @@
 
 Mission names are unique. Extracted names take the form `Location (Category)`; where a location has more than one dispatch of that category, the extra item the variant also rewards is appended, such as `Redtree Forest (Farming), Rosebay`. Staffing is a range such as `8-10` or a fixed integer such as `2`. Costs and rewards map resource names to amounts:
 
+Missions unlock as the game progresses, so each one has an `available` flag. The optimiser only considers missions marked `available: true`; unavailable missions are still validated. Set the flag to `true` when a mission unlocks.
+
 ```yaml
 - name: Tinkerton Dig Site (Strengthening)
+  available: true
   comrades: 8-10
   costs: { provisions: 450 }
   reward: { funds: 10800 }
@@ -35,7 +38,7 @@ The default output is an ASCII terminal table with right-aligned numbers and pro
 
 ## Updating missions from game data
 
-`extract_missions.py` reads the dispatch missions directly from the game's archives and rewrites the `missions:` section of `missions.yaml`. Everything above that section, including the rules and their comments, is kept byte for byte. Run it again after a game update.
+`extract_missions.py` reads the dispatch missions directly from the game's archives and rewrites the `missions:` section of `missions.yaml`. Everything above that section, including the rules and their comments, is kept byte for byte. Each mission keeps its `available` flag, matched by name, and missions that are new to the file start unavailable. Run it again after a game update. If a mission you had marked available is no longer in the game data, for example because an update renamed it, the script lists it so you can mark its replacement.
 
 1. Copy the `0008` (game tables) and `0020` (English text) folders from the Crimson Desert install folder into `game_data/`. That folder is ignored by Git.
 2. Run the extractor:
